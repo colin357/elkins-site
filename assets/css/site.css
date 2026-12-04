@@ -343,9 +343,6 @@ em, .it { font-style: italic; }
 .gen-year::after { content: ""; flex: 1; height: 1px; background: rgba(239,233,220,.25); }
 .gen-person { display: flex; gap: 16px; align-items: center; margin: 26px 0 14px; }
 .gen-person img { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
-.gen--ray img { object-position: 40% 25%; }
-.gen--harriett img { object-position: 50% 30%; }
-.gen--justin img { object-position: 50% 30%; }
 .gen-person b { display: block; font-weight: 500; font-size: 16px; }
 .gen-person span { font-size: 13px; opacity: .7; }
 .gen p { font-size: 15px; color: rgba(239,233,220,.74); max-width: 36ch; }
