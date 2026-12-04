@@ -1,14 +1,16 @@
-# The Elkins Team · Fairway Home Mortgage, Columbus GA
+# Fairway Home Mortgage · Columbus, GA branch site
 
-Static one-page site for Harriett and Justin Elkins. No build step: open `index.html` or deploy the folder to any static host (Netlify, Vercel, GitHub Pages).
+Static one-page site for the Fairway Columbus branch, led by Harriett and Justin Elkins. There's no build step: open `index.html` or deploy the folder to any static host (Netlify, Vercel, GitHub Pages).
 
-- `index.html` holds all the content
-- `assets/css/site.css` holds styles. Type and color match the "Three generations of home" flyer: Source Serif 4 + Inter Tight, Fairway green `#0c9849`
-- `assets/js/site.js` handles the menu, scroll reveals, the mobile call bar and the contact form
-- `assets/img/` holds portraits and the logo, pulled from the flyer
+- `index.html` holds all content, including the guide articles (in `<template>` tags) and the team.
+- `assets/css/site.css` holds the styles. The layout draws on the Hedgerow Webflow template: a dark frame, rounded cream sections and large light serif type. Branding comes from the branch flyer: Source Serif 4 + Inter Tight and Fairway green `#0c9849`.
+- `assets/js/site.js` runs the menu, the scroll-filled mission text, the horizontal steps, the guide pop-ups, the payment calculator, the mobile call bar and the contact form.
+- `assets/img/`: `team/` has headshots from Fairway's branch page, `stock/` has Pexels photos (free to use under the Pexels license, no attribution required), and the flyer portraits and logo sit at the top level.
 
 ## Before launch
-- Confirm the office address and phone. The flyer says 5820 Veterans Pkwy Ste 107 and 303-990-7439. Fairway's branch page lists 5547 Veterans Pkwy, Office 216 & 221 and 706-320-4512.
-- Contact form: set `FORM_ENDPOINT` in `assets/js/site.js` to a form service or CRM webhook. Until then, the form opens a pre-filled email.
-- Reviews section: it's commented out in `index.html`. Add real, approved client reviews, then uncomment it.
-- Get Fairway marketing/compliance sign-off on the copy and disclosures.
+- Confirm the address. The flyer says 5820 Veterans Pkwy Ste 107; Fairway's branch page lists 5547 Veterans Pkwy, Office 216 & 221.
+- Confirm the phone numbers. The site uses 706-320-4512 (from Fairway's branch page) as the main line and 303-990-7439 for Justin.
+- Pick a branch inbox for the contact form (it currently goes to Justin). Set `FORM_ENDPOINT` in `assets/js/site.js` to a form service or CRM webhook.
+- Confirm the team members' licensing for Alabama (Phenix City is listed under neighborhoods).
+- The "4 local loan officers" stat and the "4.9★ / 90,600+ reviews" figure (Fairway company-wide, Experience.com) should be kept current.
+- Get Fairway marketing and compliance sign-off on the copy, calculator and disclosures.
