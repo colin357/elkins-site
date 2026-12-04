@@ -428,30 +428,6 @@ dialog.guide-dialog::backdrop { background: rgba(8, 20, 13, .6); backdrop-filter
 .guide-dialog .close { position: absolute; right: 14px; top: 14px; width: 42px; height: 42px; border-radius: 50%; border: 0; background: var(--cream-2); cursor: pointer; display: grid; place-items: center; box-shadow: 0 4px 14px rgba(0,0,0,.2); }
 .guide-dialog .close svg { width: 16px; height: 16px; }
 
-/* ---------- Neighborhoods ---------- */
-
-.places { border-top: 1px solid var(--line-light); }
-.place { display: grid; grid-template-columns: 170px 1.3fr 1fr auto; gap: 24px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--line-light); text-decoration: none; color: inherit; transition: background .3s; }
-.place:hover { background: rgba(239,233,220,.03); }
-.place .zip { font-family: var(--serif); font-weight: 300; font-size: clamp(40px, 4vw, 60px); line-height: 1; letter-spacing: -.02em; }
-.place .zip small { font-family: var(--sans); font-size: 11px; opacity: .6; letter-spacing: .06em; margin-left: 6px; }
-.place .name { font-family: var(--serif); font-weight: 300; font-size: clamp(26px, 2.6vw, 38px); line-height: 1.1; }
-.place .desc { font-size: 14px; opacity: .7; }
-.place .end { display: flex; gap: 10px; align-items: center; }
-.places-foot { margin-top: 34px; }
-@media (max-width: 960px) {
-  .place { grid-template-columns: 110px 1fr auto; }
-  .place .desc { grid-column: 2 / -1; grid-row: 2; margin-top: -12px; }
-  .place .end .tag { display: none; }
-}
-@media (max-width: 520px) {
-  .place { grid-template-columns: 1fr auto; gap: 6px 16px; }
-  .place .zip { font-size: 34px; grid-column: 1; }
-  .place .name { grid-column: 1; }
-  .place .desc { grid-column: 1; grid-row: auto; margin-top: 0; }
-  .place .end { grid-column: 2; grid-row: 1 / span 3; }
-}
-
 /* ---------- Marquee ---------- */
 
 .marquee-card { padding: 26px 0 30px; }
