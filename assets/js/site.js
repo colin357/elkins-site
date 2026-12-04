@@ -113,7 +113,6 @@
       });
     });
     dlg.querySelector('.close').addEventListener('click', function () { dlg.close(); });
-    dlg.querySelector('[data-close]').addEventListener('click', function () { dlg.close(); });
     dlg.addEventListener('click', function (e) { if (e.target === dlg) dlg.close(); });
   } else {
     // No <dialog> support: show the answers inline under the guides.
@@ -160,41 +159,18 @@
   var yr = document.querySelector('[data-year]');
   if (yr) yr.textContent = new Date().getFullYear();
 
-  /* ---------- Contact form ----------
-     Until a form service is connected, this opens a pre-filled email.
-     Set FORM_ENDPOINT to a form service or CRM webhook URL to POST leads directly. */
-  var FORM_ENDPOINT = '';
-  var TO = 'justin.elkins@fairwaymc.com';
-  var form = document.getElementById('contact-form');
-  var status = form.querySelector('.form-status');
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var d = new FormData(form);
-    var name = String(d.get('name') || '').trim();
-    var phone = String(d.get('phone') || '').trim();
-    if (!name || !phone) {
-      status.textContent = 'Please add your name and a phone number so we can reach you.';
-      (name ? form.phone : form.name).focus();
-      return;
-    }
-    var first = name.split(' ')[0];
-    if (FORM_ENDPOINT) {
-      status.textContent = 'Sending…';
-      fetch(FORM_ENDPOINT, { method: 'POST', body: d, headers: { Accept: 'application/json' } })
-        .then(function (r) { if (!r.ok) throw new Error(); form.reset(); status.textContent = 'Thank you, ' + first + '! Someone from our team will be in touch soon.'; })
-        .catch(function () { status.textContent = 'Something went wrong. Please call the branch at 706-320-4512.'; });
-      return;
-    }
-    var body = [
-      'Name: ' + name,
-      'Phone: ' + phone,
-      'Email: ' + (d.get('email') || ''),
-      'Interested in: ' + (d.get('topic') || ''),
-      'Preferred loan officer: ' + (d.get('officer') || 'Whoever is available'),
-      '',
-      String(d.get('message') || '')
-    ].join('\n');
-    window.location.href = 'mailto:' + TO + '?subject=' + encodeURIComponent('Website inquiry from ' + name) + '&body=' + encodeURIComponent(body);
-    status.textContent = 'Thank you, ' + first + '! Your email app should open with your note ready to send.';
-  });
+  /* ---------- Apply now: choose a loan officer ---------- */
+  var applyDlg = document.getElementById('apply-dialog');
+  if (applyDlg && typeof applyDlg.showModal === 'function') {
+    document.addEventListener('click', function (e) {
+      var t = e.target.closest('[data-apply]');
+      if (!t) return;
+      e.preventDefault();
+      setMenu(false);
+      if (dlg && dlg.open) dlg.close();
+      applyDlg.showModal();
+    });
+    applyDlg.querySelector('.close').addEventListener('click', function () { applyDlg.close(); });
+    applyDlg.addEventListener('click', function (e) { if (e.target === applyDlg) applyDlg.close(); });
+  }
 })();
