@@ -239,8 +239,6 @@ em, .it { font-style: italic; }
 .mission-text .w { color: rgba(22, 33, 26, .22); transition: color .35s linear; }
 .mission-text .w.on { color: var(--ink); }
 .mission-text .w.on.accent, .mission-text .accent.on { color: var(--green); }
-.mini-pill { display: inline-block; vertical-align: middle; width: 1.5em; height: .82em; border-radius: 99px; overflow: hidden; margin: 0 .12em; position: relative; top: -.05em; }
-.mini-pill img { width: 100%; height: 100%; object-fit: cover; }
 .points { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
 .point { border-top: 1px solid var(--line); padding-top: 18px; }
 .point .n { font-family: var(--serif); font-size: 22px; color: var(--ink-mute); display: block; margin-bottom: 14px; }

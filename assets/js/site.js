@@ -40,7 +40,7 @@
             var s = document.createElement('span'); s.className = 'w'; s.textContent = t; frag.appendChild(s); words.push(s);
           });
           n.parentNode.replaceChild(frag, n);
-        } else if (n.nodeType === 1 && !n.classList.contains('mini-pill')) {
+        } else if (n.nodeType === 1) {
           split(n);
         }
       });
